@@ -1,0 +1,17 @@
+2026-12-17 13:55:45 UTC
+trial/strip 3 4 12 79 44 31 16; cat squares/values/136.txt; ls -l tmp; which tectonic || true; command -v pdftoppm
+3 12 0 0 0 0 1.0541e-05
+3 79 57 50 141 100 2.333e-06
+3 44 176 55 127 31 2.041e-06
+3 31 88 54 136 89 2e-06
+3 16 30 15 50 107 1.959e-06
+4 12 11 42 142 131 3.208e-06
+4 79 134 55 131 3 2.667e-06
+4 44 36 158 13 147 2.583e-06
+4 31 157 7 149 139 2.584e-06
+4 16 38 154 162 40 2.542e-06
+cat: squares/values/136.txt: No such file or directory
+total 0
+/opt/homebrew/bin/tectonic
+/opt/homebrew/bin/pdftoppm
+Exit 0 2026-12-17 13:55:45 UTC

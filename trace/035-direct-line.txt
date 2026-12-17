@@ -1,0 +1,31 @@
+2026-12-17 14:50:21 UTC
+OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 uv run --offline --no-project --python 3.12 --with numpy --with scipy python - <<'PY'
+import sys
+sys.path.insert(0,"squares")
+from pencil import strings
+for k in range(1,11):
+ w = strings(k)
+ count=0
+ for s in w:
+    for y in w:
+        L=not any(a==b=='1' for a,b in zip(s[2:],y))
+        M=L and s[-1]=='0' and (k==1 or y[-2]=='0')
+        C=L and y[-1]=='0'
+        for tail,e in zip(('00','10','01'),(L,M,C)):
+            x="0"+s+tail
+            actual='11' not in x and not any(a==b=='1' for a,b in zip(x[2:],'0'+y,strict=True))
+            assert actual==e,(k,s,y,tail)
+            count+=1
+ print(k,count,'passed')
+PY
+1 12 passed
+2 27 passed
+3 75 passed
+4 192 passed
+5 507 passed
+6 1323 passed
+7 3468 passed
+8 9075 passed
+9 23763 passed
+10 62208 passed
+Exit 0 2026-12-17 14:50:21 UTC

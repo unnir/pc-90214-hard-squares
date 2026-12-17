@@ -1,0 +1,7 @@
+2026-12-17 13:35:29 UTC
+OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 uv run --offline --no-project --python 3.12 --with numpy --with scipy python squares/check_boundary.py
+6 96 384 PASS
+7 260 1040 PASS
+8 672 2688 PASS
+9 1768 7072 PASS
+Exit 0 2026-12-17 13:35:34 UTC

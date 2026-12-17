@@ -1,0 +1,6 @@
+2026-12-17 15:00:48 UTC
+OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 uv run --offline --no-project --python 3.12 --with numpy --with scipy python release/verification/check_boundary.py
+Endpoint sectors, lengths 4–9: 11392
+Retained site tests, widths 4–10: 2142
+Insertion tests, m = 0–5: 1088
+Exit 0 2026-12-17 15:00:54 UTC

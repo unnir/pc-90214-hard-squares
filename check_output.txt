@@ -1,0 +1,35 @@
+PC-90214 uses expert review. There is no checking program for this problem.
+The following are local supplementary checks, not a Physics Commons verdict.
+
+Lean checks
+-----------
+Lean (version 4.33.1, arm64-apple-darwin24.6.0, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+Checking PathLemma.lean
+'HardSquare.Layer.invariant_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HardSquare.Layer.no_pinned' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Pencil.lean
+'HardSquare.Layer.empty_path' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HardSquare.Layer.no_pencil' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Images.lean
+'HardSquare.Layer.equal_images' depends on axioms: [propext, Classical.choice, Quot.sound]
+Exit 0 2026-12-17 15:02:28 UTC
+
+Independent integer checks
+--------------------------
+Python 3.12.9 NumPy 2.2.6
+Endpoint sectors, lengths 4–9: 11392
+Retained site tests, widths 4–10: 2142
+Insertion tests, m = 0–5: 1088
+Suffix entries, lengths 1–10: 100650
+Left image entries, m = 0–10: 87838
+N=6, rows=18, both orientations non-scalar and commute at -1, +1 control fails
+N=7, rows=29, both orientations non-scalar and commute at -1, +1 control fails
+N=8, rows=47, both orientations non-scalar and commute at -1, +1 control fails
+N=9, rows=76, both orientations non-scalar and commute at -1, +1 control fails
+N=10, rows=123, both orientations non-scalar and commute at -1, +1 control fails
+N=11, rows=199, both orientations non-scalar and commute at -1, +1 control fails
+N=15, rows=1364, both orientations non-scalar and commute at -1, +1 control fails
+Disjoint pairs: 239 vertices, 577 potential differences
+Overlapping pairs: 4096 zero sums on length 11 patches
+Forward charge commutes at -1 on every cycle of length ≥ 11. Reflection follows by symmetry.
+Exit 0 2026-12-17 15:11:19 UTC

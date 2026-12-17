@@ -1,0 +1,351 @@
+% Standard LaTeX source. Run pdflatex twice or use tectonic.
+\documentclass[11pt,a4paper]{article}
+\usepackage[hmargin=29mm,vmargin=28mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks,hypertexnames=false,pdfauthor={Numaro.tech},pdftitle={Finite-range additive charges for the hard-square transfer matrix}]{hyperref}
+\newtheorem*{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\col}{\operatorname{col}}
+\newcommand{\invT}{-\mathsf T}
+\newcommand{\tr}{\mathsf T}
+\newcommand{\C}{\mathbb C}
+\newcommand{\ind}[1]{\mathbf1_{\{#1\}}}
+\newcommand{\B}{\mathcal B}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\HH}{\mathcal H}
+\setlength{\emergencystretch}{1.5em}
+\widowpenalty=10000
+\clubpenalty=10000
+\raggedbottom
+
+\title{Finite-range additive charges for the\\ hard-square transfer matrix}
+\author{Numaro.tech}
+\date{17 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We show that $-1$ is the only nonzero complex activity at which the hard-square row transfer matrix admits a nonscalar finite-range additive charge. The density is arbitrary and its translates are summed before restriction to the allowed configurations. We show that three auxiliary operators on independent sets of a path have no common invariant line. A nonscalar charge of sufficiently large width would produce such a line through the three allowed two-bit endings of a path. This resolves Physics Commons problem PC-90214.
+\end{abstract}
+
+\section{Statement and strategy}
+For $N\ge3$ an allowed row is a binary word on a cycle with no neighboring ones. Regard it also as a set of occupied sites. On the span $\HH_N$ of these rows the hard-square transfer matrix at activity $z$ is
+\[
+  T_N(z)[x,y]=\ind{x\cap y=\varnothing}z^{|y|}.
+\]
+Let $P_N$ denote orthogonal projection onto $\HH_N$ and $S_N$ the cyclic shift on the full binary tensor power. Fix $r\ge1$ and any complex operator $h$ on $r$ consecutive bits, both independent of $N$. For $N>r$ put
+\[
+ Q_N=\left.P_N\left(\sum_{j=0}^{N-1} S_N^j (h\otimes I_{2^{N-r}}) S_N^{-j}\right)P_N\right|_{\HH_N}.
+\]
+
+\begin{theorem}
+Fix $z\in\C\setminus\{0,-1\}$. If $Q_N$ commutes with $T_N(z)$ for every sufficiently large $N$, then there is a constant $c\in\C$ such that $Q_N=cN I_{\HH_N}$ whenever $N\ge3$ and $N>r$.
+\end{theorem}
+
+There are no symmetry, Hermiticity or particle-number assumptions. In fact one commutation test at any $N>2(r+2)$ suffices. Together with the range-five examples of Zhang and Cui at $z=-1$~\cite{proposal,words}, this answers Physics Commons problem PC-90214. We make no claim about nonlocal symmetries.
+
+\paragraph{Proof strategy and previous work.}
+The word calculus in Section 4 is due to Zhang and Cui~\cite{proposal,words}. They proved the exclusion through range eight. Chen~\cite{chen,path} reduced a putative longer charge to a vector equation, then to a pair of columns spanning a common invariant subspace of three path matrices. Chen excluded all $z\ne0,-1$ through range~42 and proved that any remaining candidate must be an algebraic unit without a positive real conjugate.
+
+We use the same path matrices in a different way. We first rule out a common invariant line at every positive path length by constructing a family of surjections. We then read the three legal suffixes of the vector equation directly. They give a common eigenvector, without any further elimination. Sections 2 and 3 give this argument. Sections 4--7 derive the vector equation from a charge, including all short widths. No computer calculation is required.
+
+\section{No common invariant line on a path}
+Let $\PP_k$ be the independent words on a path of length $k$, including the empty word for $k=0$. Put $V_k=\C^{\PP_k}$. Extend functions by zero on illegal words. For $k\ge1$ let $P_k^0,Q_k^0$ project onto words with last and penultimate bit zero, respectively, with $Q_1^0=I$. Define Chen's three maps~\cite{chen}
+\[
+ L_k[x,y]=z^{|y|}\prod_{i=1}^{k-2}(1-x_{i+2}y_i),\qquad
+ M_k=P_k^0 L_k Q_k^0,\qquad C_k=L_k P_k^0 .
+\]
+An empty product equals one. These are auxiliary matrices with a shift by two in the overlap condition. Throughout $z\ne0,-1$.
+
+\begin{lemma}
+For every $k\ge1$ each nonzero common invariant subspace of $L_k,M_k,C_k$ has dimension at least two. In particular these three maps have no common eigenvector.
+\end{lemma}
+
+\begin{proof}
+We will construct subspaces $W_k$ contained in every nonzero common invariant subspace at level $k$ and prove that $\dim W_{k+1}\ge\dim W_k$.
+
+\emph{Slicing off the final bit.}
+Suppress the subscript $k$ and use a superscript $+$ for level $k+1$. Identify a vector of $V_{k+1}$ with a pair $(a,b)$ of its last-zero and last-one slices, so $P_k^0 b=b$. Define
+\[
+ F x=(Lx,Mx),\qquad i x=(x,0),\qquad
+ \pi(a,b)=a,\qquad s_t(a,b)=a+t b.
+\]
+The three maps act by
+\begin{equation}
+ L^+=F s_z,\qquad M^+=i C s_z,\qquad C^+=F\pi .
+ \tag{1}
+\end{equation}
+Indeed, summing over the last input bit gives $a+z b$. A last output one forces a preceding zero and, when present, a zero two sites back in the input. This gives the second slice $M(a+zb)$. In $M^+$ the penultimate input bit is set to zero and the last output bit is zero. In $C^+$ only the last-zero input slice is used.
+
+If $Y\ne0$ is invariant upstairs, the span $Y'$ of both its slices is nonzero and invariant below. By (1), $FY'\subseteq Y$ using $z\ne0$, hence $LY',MY'\subseteq Y'$. Also $C(a+zb)\in Y'$ and $Cb=Lb\in Y'$ for each pair in $Y$. This gives $CY'\subseteq Y'$.
+
+\medskip\noindent\emph{Why the dimension cannot fall.}
+Start with $W_1=V_1$. From $W=W_k$ define
+\[
+                   W^+=FW+iCW .
+\]
+If $W$ is invariant, so is $W^+$ by (1), since both slices of its elements belong to $W$. We prove the following image equalities at every level. Here $AW$ means the image of $W$ under $A$.
+\begin{align}
+ CW&\subseteq LW,\qquad CLW=CW, \tag{2}\\
+ (L+tM)W+CW&=W\quad(t\ne0),\tag{3}\\
+ (L+z C)W&=LW,\qquad C(L+zM)W=CW .\tag{4}
+\end{align}
+At $k=1$ let $x=(1,1)^\tr$, $y=(1,0)^\tr$ in bit order $0,1$. Then
+\[
+ L_1=x\,(1\ \ z),\qquad M_1=y\,(1\ \ z),\qquad C_1=x\,(1\ \ 0).
+\]
+These give (2)--(4) directly. In (3) use the independence of $x$ and $x+t y$, and in the last equality use $1+z\ne0$.
+
+\paragraph{Inductive step.}
+By (2) and (3) at level $k$, $\pi W^+=LW$ and $s_t W^+=W$ for every $t\ne0$. In particular $W^+$ maps onto $W$. Therefore
+\[
+ L^+W^+=FW,\quad C^+W^+=FLW,\quad C^+ L^+ W^+=FLW.
+\]
+This proves (2) upstairs. To prove (3), the desired sum upstairs is
+\[
+                    (F+t\,iC)W+FLW .
+\]
+It contains $t\,iCLW$ by subtracting $Fv$ from $(F+t\,iC)v$ on $v\in LW$. This is $iCW$ by (2), so it contains $FW$ too. This proves equality.
+
+Finally $\pi F=L$ and $s_t W^+=W$ give
+\begin{align*}
+ (L^++z C^+)W^+&=F(1+z)s_{z/(1+z)}W^+=FW,\\
+ C^+(L^++z M^+)W^+&=F(L+z C)W=FLW.
+\end{align*}
+The second equality uses (4) at level $k$. This proves (4) upstairs and completes the induction.
+
+\paragraph{Containment.}
+At length one, any nonzero invariant space contains $x$ because $L_1,C_1$ have no common nonzero kernel. It then contains $y$ because $M_1 x=(1+z)y$. Suppose the assertion holds at length $k$. For nonzero invariant $Y$ at $k+1$ the slice space $Y'$ contains $W$. Therefore $Y$ contains $FW$. Applying $M^+$ to it gives
+\[
+                  M^+ F W=i C(L+zM)W=i CW
+\]
+by (4). These two spaces span $W^+$.
+
+As $W_1$ is two-dimensional and $s_z$ maps each $W_{k+1}$ onto $W_k$, this proves the lemma.
+\end{proof}
+
+\section{A necessary vector equation}
+For paths, write $Z_j[x,y]=\ind{y\subseteq x}$, $J_j[x,x]=(-1)^{|x|}$ and $R_j[x,x]=z^{|x|}$, with the latter two matrices diagonal. The open transfer is
+\[
+  \mathcal T_j[x,y]=\ind{x\cap y=\varnothing}z^{|y|},
+  \qquad \mathcal T_j= Z_j J_j Z_j^\tr R_j .
+\]
+This follows by summing $(-1)^{|u|}$ over subsets of $x\cap y$. As $Z_j$ is unitriangular in inclusion order, $\mathcal T_j$ is invertible.
+
+\begin{lemma}
+For any $m\ge0$ define $\mathcal S_m,\mathcal U_m:V_m\to V_{m+2}$ by
+\[
+ (\mathcal S_m a)(x)=\ind{x_1=0}(\mathcal T_m a)(x_{3:m+2}),\qquad
+ \begin{array}{ll}
+ (\mathcal U_m a)(p00)=-z a(p),\\
+ (\mathcal U_m a)(p01)=a(p),\\
+ (\mathcal U_m a)(p10)=0.
+ \end{array}
+\]
+Indices start at one and both endpoints of a slice are included. Only legal words are evaluated. There is no $a\ne0$, $\mu\ne0$ satisfying
+\begin{equation}
+                      \mathcal S_m a=\mu\mathcal U_m a. \tag{5}
+\end{equation}
+\end{lemma}
+This is the vector equation of Chen~\cite{chen,path}. Its necessity for a charge of maximal canonical width $m+5$ is shown in Sections 4--7.
+
+\begin{proof}
+Assume (5). For $m=0$ the two values on $00,01$ coincide on the left, while on the right they are in ratio $-z$ to one. This forces $z=-1$. For $m\ge1$ the equation on $p01$ shows that $a(p)=0$ whenever $p$ starts with one. If $m=1$ the only possible nonzero entry is $a(0)$, so $\mathcal T_1 a$ is constant. Comparing $000,001$ again gives $z=-1$.
+
+For $m\ge2$ put $k=m-1$ and $v(y)=a(0y)$ on $\PP_k$. Then $v\ne0$. Let $s\in\PP_k$. Evaluate (5) at the words $0s00,0s10,0s01$, setting the middle value to zero on both sides if $s$ ends in one. This gives
+\begin{equation}
+              L_k v=-z\mu v,\qquad M_k v=0,\qquad C_k v=\mu v .
+ \tag{6}
+\end{equation}
+
+Indeed, a contributing input of $\mathcal T_m$ is $0y$. Its weight is $z^{|y|}$. In the output $x=0s\,b_1 b_2$ of (5), the site compared with $y_i$ is $x_{i+3}$. For $1\le i\le k-2$ this is $s_{i+2}$, giving the product in $L_k$. At the remaining sites the suffix $00$ imposes no further restriction. The suffix $10$ requires $s_k=0$ for legality and $y_{k-1}=0$ for disjointness when $k\ge2$, exactly the two projections in $M_k$. At $k=1$ the first suffix bit meets the initial zero of the input, in accord with $Q_1^0=I$. The suffix $01$ instead requires $y_k=0$, giving $C_k$. The three right sides follow directly from the definition of $\mathcal U_m$.
+
+Thus $\C v$ is invariant under all three matrices, contradicting Lemma~1.
+\end{proof}
+
+\section{Canonical words on the cycle}
+We now derive the necessity of (5). This section uses the word calculus of Zhang and Cui~\cite{words}. The endpoint calculation in Sections 5--7 gives a route to the path equation also obtained in~\cite{path}. We retain both orientations of a general charge.
+
+\paragraph{Canonical width.}
+Use the one-site operator basis
+\[
+ I,\qquad U=|1\rangle\langle0|,\quad D=|0\rangle\langle1|,\quad X=|1\rangle\langle1|.
+\]
+For a word let $a$ be its $U,X$ sites and $b$ its $D,X$ sites. Its projected matrix is zero unless $a,b$ are independent. Otherwise it is the sum of $|a\cup s\rangle\langle b\cup s|$ over independent $s$ avoiding the closed neighborhoods of $a,b$. The surviving words form a basis. Indeed, fix the two directed differences of row and column sets. The possible common occupied sites form a down-set, and each word requires inclusion of its specified $X$ sites. This is a unitriangular containment matrix. The same proof works on intervals with specified row or column zeros.
+
+Pad a density by identities, discard invalid words, and trim exterior identities to obtain canonical coefficients for the translation sum. The empty word gives $NI$. For words of width at most $r+2$ on $N>2(r+2)$ sites, the unique long gap recovers the origin of each nonempty word up to translation. Hence these orbit sums are independent and every nonempty coefficient is independent of $N$. After dropping the scalar, assume a largest nonempty width $n\le r$ remains. We record coefficients of orbit sums using the trimmed words, with no factor of $N$.
+
+\paragraph{The transformed commutator.}
+Write $Z,J,R$ on the cycle as in Section 3 and put $\alpha=-z$, $W=JR=\operatorname{diag}(\alpha^{|x|})$. Since all subsets of an independent set are independent, $Z^{-1}=J Z J$. Thus $T_N=Z Z^{\invT}W$. For $Q=Q_N$ define
+\[
+ \B(K)=Z^{-1}KZ,\quad F=\B(Q),\quad Q^\sharp=(RQR^{-1})^\tr,\quad
+ G=(WQW^{-1})^\tr .
+\]
+Here $F$ denotes a cycle operator, distinct from the map in Section 2. By multiplying $QT_N=T_N Q$ on both sides by the invertible factors,
+\begin{equation}
+ \B(Q^\sharp)=JF^\tr J,\qquad
+ \B(F^\tr)=G,\qquad \B(JFJ)=JQJ . \tag{7}
+\end{equation}
+Indeed $F=Z^{\invT}WQW^{-1} Z^\tr$ gives the middle equality. The others use $J\B(K)J=\B^{-1}(JKJ)$. Transpose interchanges $U,D$. Conjugation by $R$ multiplies a word by $z^{\# U-\# D}$.
+
+\subsection{What happens at maximal width}
+\paragraph{The simultaneous replacement rule.}
+On each word, $\B$ pads an identity at both ends, then replaces simultaneously using the \emph{original} neighbors
+\[
+\begin{array}{c|l}
+ \text{input}&\text{output}\\ \hline
+ U & U\\
+ X & X+U\\
+ D & D+I-U-2X\\
+ I\text{ next to } D\text{ or } X & I-U-X\\
+ I\text{ otherwise}& I
+\end{array}
+\]
+Expand and discard illegal words. Indeed the intermediate $s$ in entry $(x,y)$ must satisfy $a\subseteq x$ and
+\[
+       y\setminus b\ \subseteq\ s\ \subseteq\ (x\setminus a)\setminus N[b],
+\]
+where $N[b]$ is the closed neighborhood. Its sign is $(-1)^{|x|-|a|-|s|}$. Summing gives zero unless the two bounds coincide. At $D$ both bits are then free with sign $(-1)^{x_i}$, at a blocked spectator the column bit is zero with this same sign, and at any other spectator the bits must agree. This gives the table. In particular commutation at one allowed large $N$ is the same coefficient test as on every such cycle.
+
+\paragraph{Eliminating equal end flips.}
+A word can extend only beside $D$, since beside $X$ the added row one would be illegal. For $n\ge2$ extract from $F$ at width $n+2$ the sector with both outer letters $U$ and both inner neighbors $D$. It vanishes by (7), since $\B(Q^\sharp)$ has only $U,X$ at the two new sites. The only possible inputs to that sector have ends $D,D$. The map on their intervening words is triangular of diagonal one in order of degree $\#U-\#D$. Indeed degree never decreases. At unchanged degree each original $D$ and $X$ persists, forbidding new $X$ at a neighboring spectator. The two exterior minus signs multiply to one. Hence those inputs vanish. Interchanging $Q,Q^\sharp$ excludes ends $U,U$ as well.
+
+\paragraph{Widths at most two.}
+Only $UD,DU$ are possible at width two. Write their coefficients as $s,t$ and the coefficient of $D$ as $d$, allowing zeros. The width-three outputs $UDU,UIX,XIU$ in $F$ have coefficients $d-s-t,d-s,d-t$ respectively. All vanish by (7), since at this width the transposed calculation cannot have an end $U$. Thus $s=t=d=0$. Applied to $Q^\sharp$ this removes $U$ too. A diagonal charge is scalar by comparison with the empty row, compatible with every row. Hence assume $n\ge3$.
+
+\section{The two boundary letters}
+At width $l=n+1$ an input covering the output lies within its interval. A width-$n$ word must extend at one end. Its other end cannot be $D$ by the preceding exclusion. A width-$(n-1)$ word must extend at both ends. Thus both output endpoints are $U$ or $X$ in $F$, and $D$ or $X$ after transposing the calculation on $Q^\sharp$. By (7) only the $X,X$ sector could survive.
+
+Hold the two outer output letters fixed. Identify the intervening coefficients with their actual rectangular matrix. At each inner neighbor the row bit must be zero, and beside $X$ the column bit must be zero too. Undo the similarity on this rectangle, that is, invert $M\mapsto Z_{\rm row}^{-1} M Z_{\rm col}$ using the incidence matrices on those restricted path sets. Expand again in the restricted word basis of Section 4.
+
+Read each end from outside inward, padding the input by identities to the output interval. A neighbor of an outer $U$ is now $D$ or $I$, and a neighbor of $X$ is $I$. Subscripts denote these inner letters. The one-end table in these coordinates is
+\begin{equation}
+ \begin{array}{c|rrrr}
+ \text{output}\ \backslash\ \text{input}& UD&UI&XI&ID\\ \hline
+ U_D &1&0&0&-1\\
+ U_I &0&1&1&0\\
+ X_I &0&0&1&-K
+ \end{array} .\tag{8}
+\end{equation}
+The map $K$ erases the inner $D$ to $I$ and projects the column at the next site inward to zero. At that site a free $I$ becomes $I-X$ and a $U$ stays $U$. Illegal words are discarded.
+
+\paragraph{Verification of the table.}
+At an outer site extract $U$ by entry $(1,0)$ and $X$ by the difference of entries $(1,1)-(0,0)$, keeping the intervening bits in their restricted rectangle. An original $U$ contributes only to $U$, and an original $X$ to both sectors. The remaining incidence sums give precisely the interior similarity. In particular beside an original $X$ the inner spectator has both bits zero, as required by the inner $I$ when its row bit is zero.
+
+For $ID$ the intermediate outer bits coincide and must be zero because the neighboring column is occupied. Extraction of $U$ gives sign $-1$ with the usual interior action on $D$. In extraction of $X$ only the subtracted entry contributes. Its inner column neighbor is fixed to zero, so the intermediate $D$ is erased. Its inward column neighbor must still be zero, giving exactly $-K$. The arguments impose the two sets of restrictions simultaneously.
+
+\subsection{Cancellation and the short overlaps}
+Call the coefficient arrays of the inputs $(UD,ID),(UI,ID),(XI,ID)$ respectively $p,b,c$ and those with ends exchanged $p',b',c'$. Write $d$ for $(ID,ID)$. Some $ID$ is necessary. For $l\ge5$ the outer pairs are disjoint, and the column restrictions $K_L,K_R$ commute. At $l=5$ they project the \emph{same} middle column bit to zero. Applying both gives the same bit restriction once.
+
+All sectors with at least one $U$ must vanish. By (8),
+\begin{equation}
+ d=p+p',\qquad b=-c,\qquad b'=-c',\qquad
+ c=K_Lp,\qquad c'=K_Rp'. \tag{9}
+\end{equation}
+Indeed $U_D,U_D$ gives the first identity. The sectors $U_I,U_D$ and $U_D,U_I$ give the next two. The sector $X_I,U_D$ gives $c=K_L(d-p')$ and its reflection gives the last identity. The $X_I,X_I$ output is therefore
+\[
+                  -K_R c-K_L c'+K_LK_R d=0 .
+\]
+For $l=4$ the two inner neighbors are adjacent, so $p,p',d$ are absent by column exclusion. Directly $X_I,U_D$ and $U_I,U_D$ give $-c=0$, $-b-c=0$, and the reflected equations do the same at the other end. This again leaves zero. Hence $F$ has width at most $n$.
+
+Equations (9) also hold for $Q^\sharp$, $F^\tr$ and $JFJ$. For the last two the output already has width at most $n$ by (7). The width-$(n+2)$ argument excludes $D,D$ in each input, which suffices for (8)--(9).
+
+\paragraph{If the mixed arrays vanish.}
+Suppose $p,p'$ for $Q$ vanish. Then (9) removes every end $D$ at width $n$ and ends $D,D$ at width $n-1$. The arrays $p,p'$ for $Q^\sharp$ vanish as well, since these came from width-$n$ mixed ends of $Q$. This removes all end $U$ at width $n$ and ends $U,U$ at width $n-1$.
+
+Only $X,X$ could remain at width $n$. Apply the same $U,U$ extraction at width $n$ itself. No leading input can extend, and the shorter inputs again give only $U,X$ endpoints before transposition. Thus this sector is zero. After undoing the interior similarity, only the leading $X,X$ contributes with both neighbors $I$, with coefficient one. Every extension from $ID$ retains an inner $D$ in this sector. At $n=3$ there is a single shared neighbor, and the same check uses $UDI,IDU,IDI$, all retaining that $D$. This contradicts maximality. In particular $n=3$ is settled.
+
+\section{Transport between two fixed sites}
+It remains to show that $p,p'$ vanish at $n\ge4$. For an expression such as $Q[UD\,w\,D]$ use the coefficients of these canonical words, collected into the actual matrix of the varying interior $w$ with the exterior constraints. We have
+\[
+ Q_* = Q[UD\,w\,D],\qquad F_*=F[D\,w\,DU],\qquad |w|=n-3 .
+\]
+In each matrix the row of $w$ is unrestricted on its path and the column has both ends zero. The first is the array $p$ in matrix coordinates. For $n\ge5$ put $m=n-5$. Stripping the forced column zeros gives
+\begin{equation}
+                         F_*=-Z_{m+2}^{-1}Q_* Z_m .\tag{10}
+\end{equation}
+
+\paragraph{Proof of (10).}
+The two designated $D$ sites in $F_*$ must be retained from the input. They span width $n-1$, allowing at most one other input site outside. An extra nonidentity letter to the left could only be $U$, which would persist in the output. At the right there is $U$ or an exterior $I$ contributing $-U$. The input difference is thus the array $p'-d=-p$ by (9).
+
+Between retained $D$ sites the map is exactly the indicated rectangular similarity. To see this, retaining each $D$ fixes output bits $(0,1)$ there. Intermediate rows are subsets of the output row and hence zero there. Intermediate columns contain the output column and therefore have zero bits on both neighbors. On the intervening interval the row incidence is unrestricted and the column incidence acts only on the middle $m$ bits.
+
+\paragraph{Inserting two bits.}
+For $n\ge5$ form square matrices $q,f$ by the following conventions. Strip the specified zeros on the interior row and column.
+\[
+\begin{array}{clcc}
+ &\text{family}&\text{interior row}&\text{interior column}\\ \hline
+ q&Q[UD\,s\,UD]&\PP_m0&0\PP_m\\
+ f&F[DU\,s\,DU]&0\PP_m&\PP_m0
+\end{array}
+\]
+Here $s$ has length $m+1$. Let $E_L(t),E_R(t)$ prepend and append a two-bit vector $t$ to a path basis vector. The inserted patterns below have a zero at the join. We claim
+\begin{equation}
+        Q_*=E_R(01+\alpha\,00)q,\qquad
+        F_*=E_L(10-00) f . \tag{11}
+\end{equation}
+
+\paragraph{Proof of (11).}
+In $Q_*$ the letter just before the last $D$ is $U$ or $I$. If it is $U$, the corresponding row of $w$ ends in $01$, giving the copy of $q$. For $I$, apply $b'=-K_R p'$ to $Q^\sharp$ and transpose back. The right pair $UD$ of $Q$ is replaced by $ID$ with a minus sign, and the preceding row bit is projected to zero. This projection removes exactly the common occupancies that the replacement would otherwise allow there. The final interior bit is now zero because its column bit is zero. Losing one unit of degree in $Q$ gives a factor $z$ on undoing the scaling. Thus the $00$ term has factor $-z=\alpha$. Using $b=-K_L p$ for $F^\tr$ gives the left copy with factor $-1$, proving (11).
+
+\paragraph{The case of a one-site interior.}
+For $n=4$ the two zeros on the column of $w$ coincide. Write $q=Q[UDUD]$, $f=F[DUDU]$ in this paragraph only. The same right and left replacements give
+\[
+ Q_*=(\alpha q,q)^\tr,\qquad F_*=(-f,f)^\tr .
+\]
+The extra row restriction on the preceding $D$ is automatic. The retained-$D$ calculation now reads $Z_1 F_*=-Q_*$. Its left side is $(-f,0)^\tr$, so $q=f=0$ and $p=0$. Reflection kills $p'$ too.
+
+\paragraph{Transporting $F^\tr$.}
+Return to $n\ge5$. Apply (10) also to $F^\tr$ with output $G$ from (7). The right replacement for $F^\tr$ uses $JFJ$ and therefore has factor $+1$ for $00$ by the change in parity. The left replacement for $G$ uses the equation $b=-K_L p$ for $Q$ followed by its transpose and degree scaling. It has factor $-\alpha$ for $00$ because removing a $D$ in $Q$ increases degree by one. The four exterior flips have net degree zero. Thus with $\Omega_m=J_m R_m$, the two identities are
+\begin{align}
+ E_L(10-00) f
+    &=-Z_{m+2}^{-1}E_R(01+\alpha\,00) q Z_m, \tag{12}\\
+ E_L(10-\alpha\,00) \Omega_m^{-1}q^\tr \Omega_m
+    &=-Z_{m+2}^{-1}E_R(01+00) f^\tr Z_m . \tag{13}
+\end{align}
+All four insertions are injective. This computation uses neither symmetry of the density nor independence of the columns.
+
+\section{Conclusion}
+Let $A=\col q$ and $B=\col f$. Equality of the row spaces in (13) gives
+\[
+                    \Omega_m A=Z_m^\tr B .
+\]
+For $a\in A$ let $b=Z_m^{\invT}\Omega_m a\in B$. This pairs the two spaces bijectively and $Z_m b=\mathcal T_m a$. Taking column spaces of (12) after multiplication by $Z_{m+2}$ gives
+\[
+           -Z_{m+2} E_L(10-00) B=E_R(01+\alpha\,00) A .
+\]
+On a word $x$ the left map sends $b$ to
+\[
+   \ind{x_1=0}(Z_m b)(x_{3:m+2})
+               =(\mathcal S_m a)(x).
+\]
+Indeed when $x_1=1$ the two inserted prefixes cancel in the subset sum. The right map is exactly $\mathcal U_m$. Hence
+\[
+                          \mathcal S_m A=\mathcal U_m A .
+\]
+
+\begin{proof}[Proof of the theorem]
+Both path maps are injective. For $\mathcal S_m$ use the rows beginning in $00$ and invertibility of $\mathcal T_m$. For $\mathcal U_m$ use those ending in $01$. If $A\ne0$, matching the two images defines an invertible linear endomorphism $(\mathcal U_m|_A)^{-1}\mathcal S_m|_A$ of the complex space $A$. An eigenvector would give exactly (5) with $\mu\ne0$, contrary to Lemma 2.
+
+Thus $q=0$, so $Q_*=0$ by (11) and $p=0$ by the invertible word coordinates. Reversing the sites on the cycle preserves the hard-square transfer and interchanges the two ends of the canonical words. Applying the same argument to that reflection gives $p'=0$. Section~5 now excludes any maximal nonempty width. Thus every nonempty coefficient vanishes. For any $N\ge3$ with $N>r$, trimming exterior identities still gives the same translation sum, and words discarded for internal adjacency still vanish. Independence was needed only on the large cycle. Hence only the empty word contributes, giving $cNI$ at every allowed size. \end{proof}
+
+\paragraph{An argument over arbitrary fields.}
+In fact the coordinate version of the theorem holds over any field, with projection understood as restriction of both indices. The only step that used the complex field was the eigenvector argument. To avoid it, take the image equality $\mathcal S_m A=\mathcal U_m A$ above. For $m\ge1$ it forces every element of $A$ to vanish on initial one by the $01$ suffix. For $m=0,1$ the same comparison of suffixes $00$ and $01$ as in Lemma~2 forces $A=0$.
+
+For $m\ge2$ strip the initial zero and denote the resulting space by $H$. If $\mathcal S_m a=\mathcal U_m b$ with $a,b\in A$, write $v,w\in H$ for their stripped vectors. Reading the suffixes as in (6) gives $Lv=-zw$, $Mv=0$, $Cv=w$. Thus $H$ is invariant and killed by both $L+z C$ and $M$. If $H\ne0$, it contains $W=W_{m-1}$ of Section~2. But then (4) gives $LW=0$, (2) gives $CW=0$, and (3) gives $W=0$. This contradicts the surjections onto $W_1$.
+
+\paragraph{Where the exceptional activity enters.}
+At $z=-1$ the line spanned by $(1,1)^\tr$ is already invariant at path length one. Moreover, the induction in Lemma~1 would require division by $1+z$. At width five the $m=0$ case of (5) is then consistent. The range-five examples of Zhang and Cui~\cite{words} commute at this activity. The supplementary checks give a direct verification for every $N>5$.
+
+\paragraph{Acknowledgments.}
+This work addresses \href{https://openrsi.foundation/openrsi-physics/#commons/p/PC-90214}{Physics Commons problem PC-90214}. We thank the proposers for their word calculus and Yuteng Chen for the reduction to the three path matrices. The accompanying Lean files verify the path arguments in Sections 2--3 and the equal-images obstruction above. The reduction from the cycle to those images is a written proof.
+
+\begin{thebibliography}{4}
+
+\bibitem{proposal} Xinglang Zhang and Zhiqing Cui. \href{https://github.com/OpenRSI-Foundation/physics-commons/issues/2211}{Physics Commons PC-90214, proposal \#2211}. See their \href{https://github.com/DelicateNorman/pc-open-questions-20261216/blob/a273f64d40f29fd4430cf1324846f724d16511a8/square/statement.md}{problem statement} for the transfer, density convention and quantifiers.
+\bibitem{words} Zhang and Cui. \href{https://github.com/DelicateNorman/pc-open-questions-20261216/blob/a273f64d40f29fd4430cf1324846f724d16511a8/square/reduction.md}{Canonical word reduction}, \href{https://github.com/DelicateNorman/pc-open-questions-20261216/blob/a273f64d40f29fd4430cf1324846f724d16511a8/square/finite.md}{finite classification through range eight} and \href{https://github.com/DelicateNorman/pc-open-questions-20261216/blob/a273f64d40f29fd4430cf1324846f724d16511a8/square/minus.json}{the exceptional charge}. Section 4 uses their basis, local replacement rule and outermost equation.
+\bibitem{chen} Yuteng Chen. \href{https://github.com/OpenRSI-Foundation/physics-commons/issues/2312}{Physics Commons submission \#2312}, including \href{https://github.com/Yuteng-Chen/openrsi-physics-solutions/blob/5de614367163271bd99b555b11958981e3ada466/PC-90214/all-ranges.md}{the reduction to a pair of columns} and \href{https://github.com/Yuteng-Chen/openrsi-physics-solutions/blob/5de614367163271bd99b555b11958981e3ada466/PC-90214/units.md}{the unit condition}. Source of the three path operators and their slice formulas.
+\bibitem{path} Chen. \href{https://github.com/Yuteng-Chen/openrsi-physics-solutions/blob/5de614367163271bd99b555b11958981e3ada466/PC-90214/hard/bridge.md}{From an arbitrary charge to one path vector} and \href{https://github.com/Yuteng-Chen/openrsi-physics-solutions/blob/5de614367163271bd99b555b11958981e3ada466/PC-90214/hard/end.md}{the vector equation}. Sections 5--7 supply a derivation using the two orientations and the interior change of coordinates in (8), extending the reduction down to width five.
+Chen's arguments have been adapted here with changed notation and a different proof of the obstruction. His materials are used under \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}.
+\end{thebibliography}
+\end{document}

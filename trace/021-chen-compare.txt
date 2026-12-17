@@ -1,0 +1,17 @@
+2026-12-17 13:34:29 UTC
+trial/strip 3 22 12 79 44 31 16 180 1 > trial/small.values; OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 uv run --no-project --python 3.12 --with numpy --with scipy --with python-flint==0.9.0 python - <<'PY'
+import sys
+sys.path.insert(0,"inputs/chen")
+import diagonal as p
+from functools import cache
+f=cache(p.array)
+n=0
+for l in open('trial/small.values'):
+ j,z,a,b,c,o=map(int,l.split()[:6])
+ t=[int(f(j,v)(z))%181 for v in ['a','b','aa']]
+ assert [a,b,c]==t,(j,z,a,b,c,t)
+ n+=3
+print(n,"values agree")
+PY
+420 values agree
+Exit 0 2026-12-17 13:34:30 UTC

@@ -1,0 +1,5 @@
+2026-12-17 15:01:55 UTC
+OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 uv run --offline --no-project --python 3.12 --with numpy --with scipy python release/verification/check_exception.py inputs/square/minus.json
+N=11, rows=199, both orientations non-scalar and commute at -1, +1 control fails
+N=15, rows=1364, both orientations non-scalar and commute at -1, +1 control fails
+Exit 0 2026-12-17 15:01:56 UTC

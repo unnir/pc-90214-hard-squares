@@ -1,0 +1,20 @@
+2026-12-17 13:17:20 UTC
+python3.12 -IS squares/orders.py
+Order  4 excluded by constant coefficient 2
+Order  5 survives. Coefficients in descending order [1, 3, 1]
+Order  6 excluded by constant coefficient 3
+Order  7 survives. Coefficients in descending order [1, 5, 6, 1]
+Order  8 excluded by constant coefficient 2
+Order  9 survives. Coefficients in descending order [1, 6, 9, 1]
+Order 10 excluded by constant coefficient 5
+Order 12 survives. Coefficients in descending order [1, 4, 1]
+Order 14 excluded by constant coefficient 7
+Order 16 excluded by constant coefficient 2
+Order 18 excluded by constant coefficient 3
+Order 22 excluded by constant coefficient 11
+Order 26 excluded by constant coefficient 13
+Order 30 survives. Coefficients in descending order [1, 7, 14, 8, 1]
+Order 34 excluded by constant coefficient 17
+Order 38 excluded by constant coefficient 19
+5 orbits, 14 algebraic activities
+Exit 0 2026-12-17 13:17:20 UTC

@@ -1,0 +1,5 @@
+2026-12-17 13:35:07 UTC
+(trial/strip 26 26 136;trial/strip 64 64 136) | tee squares/values/extra.txt
+26 136 58 82 71 139 0.000149792
+64 136 75 79 159 48 0.194426
+Exit 0 2026-12-17 13:35:07 UTC

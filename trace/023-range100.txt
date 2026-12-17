@@ -1,0 +1,24 @@
+2026-12-17 13:34:45 UTC
+set -e
+mkdir -p squares/values
+for z in 12 79 44 31 16; do
+    trial/strip 5 90 "$z" > "squares/values/$z.txt" &
+done
+wait
+wc -l squares/values/*.txt
+awk '$6 == 0 {print "retry", $1,$2} $1==90 {print}' squares/values/*.txt
+      86 squares/values/12.txt
+      86 squares/values/16.txt
+      86 squares/values/31.txt
+      86 squares/values/44.txt
+      86 squares/values/79.txt
+       2 squares/values/extra.txt
+     432 total
+90 12 76 157 144 177 27.5712
+90 16 159 70 43 30 27.3282
+90 31 27 155 130 114 27.4022
+90 44 128 14 119 69 27.4447
+retry 26 79
+retry 64 79
+90 79 117 163 53 7 27.4837
+Exit 0 2026-12-17 13:37:25 UTC

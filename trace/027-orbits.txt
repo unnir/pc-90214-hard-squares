@@ -1,0 +1,11 @@
+2026-12-17 13:37:45 UTC
+python3.12 -S squares/check_values.py
+430 verified order and length pairs
+Zero residues at [(26, 79), (64, 79)]
+5 [12] passed from canonical range 15 through 100
+7 [79, 136] passed from canonical range 15 through 100
+9 [44] passed from canonical range 15 through 100
+12 [31] passed from canonical range 15 through 100
+30 [16] passed from canonical range 15 through 100
+PASS
+Exit 0 2026-12-17 13:37:45 UTC

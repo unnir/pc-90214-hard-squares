@@ -1,0 +1,34 @@
+2026-12-17 13:56:10 UTC
+python3.12 squares/small.py
+order  5  z=12  m=4  rank [5, 8] of 8
+order  5  z=12  m=5  rank [8, 12, 13] of 13
+order  5  z=12  m=6  rank [13, 18, 21] of 21
+order  5  z=12  m=7  rank [21, 29, 34] of 34
+order  5  z=12  m=8  rank [34, 47, 54, 55] of 55
+order  5  z=12  m=9  rank [55, 76, 85, 89] of 89
+order  7  z=79  m=4  rank [5, 8] of 8
+order  7  z=79  m=5  rank [8, 12, 13] of 13
+order  7  z=79  m=6  rank [13, 18, 21] of 21
+order  7  z=79  m=7  rank [21, 29, 34] of 34
+order  7  z=79  m=8  rank [34, 47, 54, 55] of 55
+order  7  z=79  m=9  rank [55, 76, 85, 89] of 89
+order  9  z=44  m=4  rank [5, 8] of 8
+order  9  z=44  m=5  rank [8, 12, 13] of 13
+order  9  z=44  m=6  rank [13, 18, 21] of 21
+order  9  z=44  m=7  rank [21, 29, 34] of 34
+order  9  z=44  m=8  rank [34, 47, 54, 55] of 55
+order  9  z=44  m=9  rank [55, 76, 85, 89] of 89
+order 12  z=31  m=4  rank [5, 8] of 8
+order 12  z=31  m=5  rank [8, 12, 13] of 13
+order 12  z=31  m=6  rank [13, 18, 21] of 21
+order 12  z=31  m=7  rank [21, 29, 34] of 34
+order 12  z=31  m=8  rank [34, 47, 54, 55] of 55
+order 12  z=31  m=9  rank [55, 76, 85, 89] of 89
+order 30  z=16  m=4  rank [5, 8] of 8
+order 30  z=16  m=5  rank [8, 12, 13] of 13
+order 30  z=16  m=6  rank [13, 18, 21] of 21
+order 30  z=16  m=7  rank [21, 29, 34] of 34
+order 30  z=16  m=8  rank [34, 47, 54, 55] of 55
+order 30  z=16  m=9  rank [55, 76, 85, 89] of 89
+30 short pencils excluded.
+Exit 0 2026-12-17 13:56:12 UTC

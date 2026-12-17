@@ -1,0 +1,23 @@
+2026-12-17 12:50:02 UTC
+OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 uv run --offline --no-project --python 3.12 --with numpy --with scipy python squares/tile.py 22 2 3 23 79 5 7
+Traceback (most recent call last):
+  File "squares/tile.py", line 93, in <module>
+    print(u,calc(n,u),flush=True)
+            ^^^^^^^^^
+  File "squares/tile.py", line 87, in calc
+    nn=dim(inter(U,R(k,M@K%p)))
+           ^^^^^^^^^^^^^^^^^^^
+  File "squares/tile.py", line 33, in inter
+    return space(A@kernel(np.hstack([A,B]))[:A.shape[1]]%p)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "squares/tile.py", line 27, in kernel
+    piv=np.argmax(Q!=0,axis=1)
+        ^^^^^^^^^^^^^^^^^^^^^^
+  File "numpy/_core/fromnumeric.py", line 1342, in argmax
+    return _wrapfunc(a, 'argmax', axis=axis, out=out, **kwds)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "numpy/_core/fromnumeric.py", line 57, in _wrapfunc
+    return bound(*args, **kwds)
+           ^^^^^^^^^^^^^^^^^^^^
+ValueError: attempt to get argmax of an empty sequence
+Exit 1 2026-12-17 12:50:03 UTC

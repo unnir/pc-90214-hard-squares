@@ -1,0 +1,7 @@
+2026-12-17 13:29:14 UTC
+set -e; (cd inputs/square && python3.12 -S rank.py && python3.12 -S interpolate.py); (cd inputs/chen && grep -E '  (newton.py|diagonal.py|units.md|all-ranges.md)$' SHA256SUMS | shasum -a 256 -c - && OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 uv run --no-project --python 3.12 --with numpy --with scipy --with python-flint==0.9.0 python newton.py 9 && OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 uv run --no-project --python 3.12 --with numpy --with scipy --with python-flint==0.9.0 python diagonal.py 32)
+Traceback (most recent call last):
+  File "inputs/square/rank.py", line 6, in <module>
+    from flint import fmpq_mat, fmpq_poly as P
+ModuleNotFoundError: No module named 'flint'
+Exit 1 2026-12-17 13:29:14 UTC

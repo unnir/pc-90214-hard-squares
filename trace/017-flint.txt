@@ -1,0 +1,7 @@
+2026-12-17 13:28:58 UTC
+OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 uv run --no-project --python 3.12 --with numpy --with scipy --with python-flint==0.9.0 python -c 'import flint;print(flint.__version__)'
+Downloading python-flint (7.5MiB)
+ Downloaded python-flint
+Installed 3 packages in 81ms
+0.9.0
+Exit 0 2026-12-17 13:29:05 UTC

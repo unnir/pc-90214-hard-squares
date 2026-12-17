@@ -1,0 +1,9 @@
+2026-12-17 12:50:07 UTC
+OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 uv run --offline --no-project --python 3.12 --with numpy --with scipy python squares/tile.py 22 2 3 23 79 5 7
+2 [(3, 2, 1, 0), (10, 7, 1, 0), (11, 7, 1, 0), (18, 26, 2, 0), (19, 29, 1, 0)]
+3 []
+23 []
+79 []
+5 []
+7 []
+Exit 0 2026-12-17 12:50:17 UTC

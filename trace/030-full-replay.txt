@@ -1,0 +1,26 @@
+2026-12-17 14:04:46 UTC
+cd release/verification && python3.12 replay.py --jobs 5
+430 verified order and length pairs
+Zero residues at [(26, 79), (64, 79)]
+5 [12] passed from canonical range 15 through 100
+7 [79, 136] passed from canonical range 15 through 100
+9 [44] passed from canonical range 15 through 100
+12 [31] passed from canonical range 15 through 100
+30 [16] passed from canonical range 15 through 100
+PASS
+Finished residue 12
+Finished residue 79
+Finished residue 136
+Finished residue 31
+Finished residue 16
+Finished residue 44
+430 verified order and length pairs
+Zero residues at [(26, 79), (64, 79)]
+5 [12] passed from canonical range 15 through 100
+7 [79, 136] passed from canonical range 15 through 100
+9 [44] passed from canonical range 15 through 100
+12 [31] passed from canonical range 15 through 100
+30 [16] passed from canonical range 15 through 100
+PASS
+All 432 rows match, including 1,296 individual array evaluations.
+Exit 0 2026-12-17 14:07:21 UTC

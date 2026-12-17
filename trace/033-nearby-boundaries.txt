@@ -1,0 +1,9 @@
+2026-12-17 14:33:57 UTC
+OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 uv run --offline --no-project --python 3.12 --with numpy --with scipy python -c "import sys;sys.path.insert(0,'squares');from check_boundary import test;[test(i) for i in range(4,10)]"
+4 12 48 PASS
+5 40 160 PASS
+6 96 384 PASS
+7 260 1040 PASS
+8 672 2688 PASS
+9 1768 7072 PASS
+Exit 0 2026-12-17 14:34:02 UTC

@@ -1,0 +1,4 @@
+2026-12-17 14:05:00 UTC
+cd release/verification && python3.12 columns.py
+Direct columns agree for 135 array counts, j from 5 through 13.
+Exit 0 2026-12-17 14:05:00 UTC

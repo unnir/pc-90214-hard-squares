@@ -1,0 +1,10 @@
+2026-12-17 12:09:43 UTC
+cd inputs/square && shasum -a 256 statement.md reduction.md minus.json && python3.12 -I verify.py minus.json
+c4bfc33c250151132386890c3ebe385543401feff875afa159658c9f1d66ff4c  statement.md
+1bb7c51665b09a3470ff43e0502b8410891b592b792f94bb0e5f8eaf2ab240e4  reduction.md
+b5e57fee010b43686a2d494dc5e57898011f5be818ce274ca8925aa30e91980a  minus.json
+Traceback (most recent call last):
+  File "inputs/square/verify.py", line 7, in <module>
+    from algebra import column, valid
+ModuleNotFoundError: No module named 'algebra'
+Exit 1 2026-12-17 12:09:43 UTC

@@ -1,0 +1,13 @@
+2026-12-17 12:24:08 UTC
+OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 uv run --offline --no-project --python 3.12 --with numpy --with scipy python squares/prefix.py
+2 3 2 0
+3 5 2 1
+4 8 2 0
+5 13 3 0
+6 21 3 0
+7 34 4 0
+8 55 4 0
+9 89 5 0
+10 144 7 1
+11 233 7 1
+Exit 0 2026-12-17 12:24:10 UTC

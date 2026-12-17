@@ -1,0 +1,78 @@
+2026-12-17 12:44:33 UTC
+OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 uv run --offline --no-project --python 3.12 --with numpy --with scipy python squares/links.py 1.7
+squares/links.py:10: RuntimeWarning: divide by zero encountered in matmul
+  def s(k):return p(k)+p(k-1).T@r(k)
+squares/links.py:10: RuntimeWarning: overflow encountered in matmul
+  def s(k):return p(k)+p(k-1).T@r(k)
+squares/links.py:10: RuntimeWarning: invalid value encountered in matmul
+  def s(k):return p(k)+p(k-1).T@r(k)
+squares/prefix.py:12: RuntimeWarning: divide by zero encountered in matmul
+  G=np.diag([alpha**x.count('1') for x in ws])@Z
+squares/prefix.py:12: RuntimeWarning: overflow encountered in matmul
+  G=np.diag([alpha**x.count('1') for x in ws])@Z
+squares/prefix.py:12: RuntimeWarning: invalid value encountered in matmul
+  G=np.diag([alpha**x.count('1') for x in ws])@Z
+squares/proj.py:10: RuntimeWarning: divide by zero encountered in matmul
+  M=np.diag([w[0]=='0' for w in ws])@g@init@C[k-2]
+squares/proj.py:10: RuntimeWarning: overflow encountered in matmul
+  M=np.diag([w[0]=='0' for w in ws])@g@init@C[k-2]
+squares/proj.py:10: RuntimeWarning: invalid value encountered in matmul
+  M=np.diag([w[0]=='0' for w in ws])@g@init@C[k-2]
+squares/proj.py:12: RuntimeWarning: divide by zero encountered in matmul
+  Q=orth(a.T@np.hstack([M,T@M]),rcond=1e-10)
+squares/proj.py:12: RuntimeWarning: overflow encountered in matmul
+  Q=orth(a.T@np.hstack([M,T@M]),rcond=1e-10)
+squares/proj.py:12: RuntimeWarning: invalid value encountered in matmul
+  Q=orth(a.T@np.hstack([M,T@M]),rcond=1e-10)
+squares/proj.py:14: RuntimeWarning: divide by zero encountered in matmul
+  yield k,Q,orth(a.T@M,rcond=1e-10),ws,ix
+squares/proj.py:14: RuntimeWarning: overflow encountered in matmul
+  yield k,Q,orth(a.T@M,rcond=1e-10),ws,ix
+squares/proj.py:14: RuntimeWarning: invalid value encountered in matmul
+  yield k,Q,orth(a.T@M,rcond=1e-10),ws,ix
+squares/links.py:15: RuntimeWarning: divide by zero encountered in matmul
+  D.append(cols(s(j)@Q))
+squares/links.py:15: RuntimeWarning: overflow encountered in matmul
+  D.append(cols(s(j)@Q))
+squares/links.py:15: RuntimeWarning: invalid value encountered in matmul
+  D.append(cols(s(j)@Q))
+squares/links.py:16: RuntimeWarning: divide by zero encountered in matmul
+  H.append(cols(r(j)@Q))
+squares/links.py:16: RuntimeWarning: overflow encountered in matmul
+  H.append(cols(r(j)@Q))
+squares/links.py:16: RuntimeWarning: invalid value encountered in matmul
+  H.append(cols(r(j)@Q))
+0 1 [2.4286] [2.4286]
+1 0 [] []
+2 0 [1.] []
+squares/links.py:35: RuntimeWarning: divide by zero encountered in matmul
+  L=P@p(k+2).T@p(k+1).T;R=P@r(k+2).T
+squares/links.py:35: RuntimeWarning: overflow encountered in matmul
+  L=P@p(k+2).T@p(k+1).T;R=P@r(k+2).T
+squares/links.py:35: RuntimeWarning: invalid value encountered in matmul
+  L=P@p(k+2).T@p(k+1).T;R=P@r(k+2).T
+3 0 [-2.3333] []
+4 0 [] []
+5 1 [2.4286 1.    ] [2.4286]
+6 0 [] []
+7 0 [1.] []
+squares/links.py:31: RuntimeWarning: divide by zero encountered in matmul
+  J=p(k+1).T@V
+squares/links.py:31: RuntimeWarning: overflow encountered in matmul
+  J=p(k+1).T@V
+squares/links.py:31: RuntimeWarning: invalid value encountered in matmul
+  J=p(k+1).T@V
+squares/links.py:32: RuntimeWarning: divide by zero encountered in matmul
+  W=sub(J,H[k+1]); a=p(k+1)@W
+squares/links.py:32: RuntimeWarning: overflow encountered in matmul
+  W=sub(J,H[k+1]); a=p(k+1)@W
+squares/links.py:32: RuntimeWarning: invalid value encountered in matmul
+  W=sub(J,H[k+1]); a=p(k+1)@W
+squares/links.py:36: RuntimeWarning: divide by zero encountered in matmul
+  print(k,W.shape[1],np.round(eigen(L@V,R@V),4),np.round(eigen(L@a,R@a),4),flush=True)
+squares/links.py:36: RuntimeWarning: overflow encountered in matmul
+  print(k,W.shape[1],np.round(eigen(L@V,R@V),4),np.round(eigen(L@a,R@a),4),flush=True)
+squares/links.py:36: RuntimeWarning: invalid value encountered in matmul
+  print(k,W.shape[1],np.round(eigen(L@V,R@V),4),np.round(eigen(L@a,R@a),4),flush=True)
+8 1 [-2.3333  2.4286  1.    ] []
+Exit 0 2026-12-17 12:44:35 UTC

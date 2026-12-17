@@ -1,0 +1,21 @@
+2026-12-17 12:10:27 UTC
+cd inputs/square && python3.12 -S verify.py minus.json && python3.12 -S - <<'PY'
+from algebra import *
+import json,collections
+P=json.load(open('minus.json'))['terms']
+F=collections.Counter()
+for w,a in P.items():
+ for v,b in expand(w):F[v.strip('I')]+=a*b
+for p in [P,F]:
+ print('r =',max(len(w) for w in p if p[w]))
+ for n in [5,4]:
+  print('width',n,[(w,a) for w,a in p.items() if len(w)==n and a])
+PY
+non-scalar charge at z=-1, range 5, all N >= 15
+r = 5
+width 5 [('UDIID', 1), ('UDIIX', 1), ('UDIUD', 1), ('UIIID', -1), ('UIIIX', -1), ('UIIUD', -1), ('UIXID', 1), ('UIXIX', 1), ('XIIID', 1), ('XIIIX', 1), ('XIIUD', 1), ('XIXID', -1), ('XIXIX', -1)]
+width 4 [('DIID', 1), ('DIIX', 1), ('DIUD', 1), ('UDIU', -1), ('UDIX', 1), ('UIIU', 1), ('UIIX', -1), ('XIID', 1), ('XIIU', -1), ('XIIX', 2), ('XIUD', 1)]
+r = 5
+width 5 [('DIIDU', -1), ('DIIIU', -1), ('DIIIX', -1), ('DIXIU', 1), ('DIXIX', 1), ('DUIDU', 1), ('DUIIU', 1), ('DUIIX', 1), ('XIIDU', 1), ('XIIIU', 1), ('XIIIX', 1), ('XIXIU', -1), ('XIXIX', -1)]
+width 4 [('DIID', 1), ('DIIX', -1), ('DUID', -1), ('DUIX', 1), ('UIDU', 1), ('UIIU', 1), ('UIIX', 1), ('XIDU', 1), ('XIIU', 1), ('XIIX', 2), ('XIID', -1)]
+Exit 0 2026-12-17 12:10:28 UTC

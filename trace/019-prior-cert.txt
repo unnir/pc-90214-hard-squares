@@ -1,0 +1,50 @@
+2026-12-17 13:29:20 UTC
+set -e; (cd inputs/square && OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 uv run --no-project --python 3.12 --with numpy --with scipy --with python-flint==0.9.0 python rank.py && OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 uv run --no-project --python 3.12 --with numpy --with scipy --with python-flint==0.9.0 python interpolate.py); (cd inputs/chen && grep -E '  (newton.py|diagonal.py|units.md|all-ranges.md)$' SHA256SUMS | shasum -a 256 -c - && OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 uv run --no-project --python 3.12 --with numpy --with scipy --with python-flint==0.9.0 python newton.py 9 && OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 uv run --no-project --python 3.12 --with numpy --with scipy --with python-flint==0.9.0 python diagonal.py 32)
+r=4: 39 variables, 39 monomial pivots, 0 left
+r=8: 1869 variables, 1860 monomial pivots, 9 left
+z=-1: nullity at most 2
+examined 43 maximal minors; gcd up to units: (1, [(x, 45), (x + 1, 6)])
+non-scalar charge at z=-1, range 5, all N >= 15
+non-scalar charge at z=-1, range 5, all N >= 15
+independent determinant interpolation: (1, [(x, 45), (x + 1, 6)])
+all-ranges.md: OK
+diagonal.py: OK
+newton.py: OK
+units.md: OK
+m 4 dim 2 PASS 0.0
+m 5 dim 3 PASS 0.0
+m 6 dim 3 PASS 0.0
+m 7 dim 4 PASS 0.001
+factor x + 2 ranks 4 4
+m 8 dim 5 PASS 0.002
+factor x^2 + 3*x + 1 ranks 5 5
+m 9 dim 5 PASS 0.004
+j 5 r 15 gcd=(z+1)^ 4 PASS 0.001
+j 6 r 16 gcd=(z+1)^ 6 PASS 0.0
+j 7 r 17 gcd=(z+1)^ 7 PASS 0.001
+j 8 r 18 gcd=(z+1)^ 5 PASS 0.001
+j 9 r 19 gcd=(z+1)^ 6 PASS 0.001
+j 10 r 20 gcd=(z+1)^ 8 PASS 0.001
+j 11 r 21 gcd=(z+1)^ 8 PASS 0.002
+j 12 r 22 gcd=(z+1)^ 9 PASS 0.002
+j 13 r 23 gcd=(z+1)^ 8 PASS 0.004
+j 14 r 24 gcd=(z+1)^ 9 PASS 0.004
+j 15 r 25 gcd=(z+1)^ 10 PASS 0.009
+j 16 r 26 gcd=(z+1)^ 9 PASS 0.008
+j 17 r 27 gcd=(z+1)^ 10 PASS 0.021
+j 18 r 28 gcd=(z+1)^ 11 PASS 0.017
+j 19 r 29 gcd=(z+1)^ 12 PASS 0.048
+j 20 r 30 gcd=(z+1)^ 11 PASS 0.04
+j 21 r 31 gcd=(z+1)^ 12 PASS 0.109
+j 22 r 32 gcd=(z+1)^ 13 PASS 0.091
+j 23 r 33 gcd=(z+1)^ 14 PASS 0.245
+j 24 r 34 gcd=(z+1)^ 13 PASS 0.207
+j 25 r 35 gcd=(z+1)^ 14 PASS 0.536
+j 26 r 36 gcd=(z+1)^ 15 PASS 0.449
+j 27 r 37 gcd=(z+1)^ 16 PASS 1.189
+j 28 r 38 gcd=(z+1)^ 15 PASS 1.066
+j 29 r 39 gcd=(z+1)^ 16 PASS 3.086
+j 30 r 40 gcd=(z+1)^ 17 PASS 2.834
+j 31 r 41 gcd=(z+1)^ 18 PASS 9.281
+j 32 r 42 gcd=(z+1)^ 17 PASS 9.067
+Exit 0 2026-12-17 13:29:51 UTC

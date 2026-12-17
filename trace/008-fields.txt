@@ -1,0 +1,6 @@
+2026-12-17 12:28:03 UTC
+OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 uv run --offline --no-project --python 3.12 --with numpy --with scipy python squares/mods.py
+13 [(1, [4, 5, 8, 9, 10])]
+17 [(1, [4, 5, 8, 9, 10])]
+29 [(1, [4, 5, 8, 9, 10])]
+Exit 0 2026-12-17 12:28:05 UTC

@@ -1,0 +1,11 @@
+2026-12-17 12:49:57 UTC
+OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 uv run --offline --no-project --python 3.12 --with numpy --with scipy python squares/tile.py 21 2 3 23 79 5 7
+Traceback (most recent call last):
+  File "squares/tile.py", line 94, in <module>
+    print(u,calc(n,u),flush=True)
+            ^^^^^^^^^
+  File "squares/tile.py", line 75, in calc
+    if dim(elim)!=dim(y):raise ArithmeticError()
+                         ^^^^^^^^^^^^^^^^^^^^^^^
+ArithmeticError
+Exit 1 2026-12-17 12:49:57 UTC
